@@ -1,0 +1,23 @@
+This file contains any messages produced by compilers while
+running configure, to aid debugging if configure makes a mistake.
+
+configure:611: checking host system type
+configure:632: checking target system type
+configure:650: checking build system type
+configure:705: checking for a BSD compatible install
+configure:758: checking whether ln works
+configure:782: checking whether ln -s works
+configure:1867: checking for gcc
+configure:1980: checking whether the C compiler (gcc  ) works
+configure:1996: gcc -o conftest    conftest.c  1>&5
+configure:1993:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+ 1993 | main(){return(0);}
+      | ^
+      | int
+1 error generated.
+configure: failed program was:
+
+#line 1991 "configure"
+#include "confdefs.h"
+
+main(){return(0);}
