@@ -1,0 +1,79 @@
+QUESTION 1: Which register number is used for the stack pointer (sp) in OS/161?
+The stack pointer $sp is stored in register number 29.
+
+QUESTION 2: What bus/busses does OS/161 support?
+kern/dev/lamebus/
+kern/arch/mips/mips/lamebus_mips.c
+
+QUESTION 3: What is the difference between splhigh and spl0?
+Splhigh sets the value of spl to the max while spl0 sets spl to 0. Referring to interrupt level.
+
+QUESTION 4: Why do we use typedefs like u_int32_t instead of simply saying "int"?
+For clarity, u_int32_t means unsigned, whereas int is signed. These express 2 different ranges of values. 
+
+QUESTION 5: What does splx return?
+Restores the previous interrupt priority level to the value of spl. 
+
+QUESTION 6: What is the highest interrupt level?
+SPL_HIGH
+
+QUESTION 7: How frequently are hardclock interrupts generated?
+Every 10 milliseconds
+
+
+
+QUESTION 8: What functions comprise the standard interface to a VFS device?
+vnode structures with vop_ prefix. 
+
+QUESTION 9: How many characters are allowed in a volume name?
+SFS_VOLNAME_LEN
+
+QUESTION 10: How many direct blocks does an SFS file have?
+12 direct blocks SFS_NDIRECT
+
+QUESTION 11): What is the standard interface to a file system (i.e., what functions must you implement to implement a new file system)?
+VFS operations, starts with the vfs_ prefix. 
+
+QUESTION 12: What function puts a thread to sleep?
+thread_sleep(void *chan)
+
+QUESTION 13: How large are OS/161 pids?
+Int, 32 bit signed integer
+
+QUESTION 14: What operations can you do on a vnode?
+Read/Write/Close/Open/Lookup/Create/Remove/Get/Sync
+
+QUESTION 15: What is the maximum path length in OS/161?
+256 characters
+
+QUESTION 16: What is the system call number for a reboot?
+SYS_reboot 1
+
+QUESTION 17: Where is STDIN_FILENO defined?
+#define STDIN_FILENO 0
+#define STDOUT_FILENO 1
+#define STDERR_FILENO 2
+
+QUESTION 18: Is it OK to initialize the thread system before the scheduler? Why or why not?
+No, threads should go through the scheduler before running.
+
+QUESTION 19: What is a zombie?
+Process that has terminated, but its parent is not terminated. 
+
+QUESTION 20: How large is the initial run queue?
+Empty
+
+QUESTION 21: What does a device name in OS/161 look like?
+con0 -> console
+lhd0 -> hard disk
+lser0 -> serial line
+
+QUESTION 22: What does a raw device name in OS/161 look like?
+rlhd0 -> raw hard disk 0
+rcon0 -> raw console 0
+
+QUESTION 23: What lock protects the vnode reference count?
+vn_lock protects the node reference counter (vn_refcount)
+
+QUESTION 24: What device types are currently supported?
+Console/Hard Disk/Serial Line/Screen/Timer/Random/Network
